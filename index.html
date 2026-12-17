@@ -49,6 +49,10 @@
   .mask .en { filter: blur(7px); cursor: pointer; } .mask .en.show { filter: none; }
   .tools { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 8px; }
   .note { background: var(--soft); border-radius: 10px; padding: 10px 12px; margin: 8px 0 0; font-size: 15px; }
+  .gram .pat { font-family: ui-monospace, Menlo, Consolas, monospace; background: var(--soft); border-radius: 8px; padding: 6px 10px; margin: 6px 0; font-size: 15px; overflow-wrap: anywhere; }
+  .gram .x { color: #c0392b; text-decoration: line-through; } .gram .v { color: var(--ok); }
+  .gram .fix { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; }
+  .gram .tag { font-size: 12px; font-weight: 700; border-radius: 6px; padding: 1px 7px; background: var(--soft); color: var(--accent); flex: none; }
   .timer { font-variant-numeric: tabular-nums; font-size: 28px; font-weight: 700; }
   nav { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line); display: flex; justify-content: center; padding-bottom: env(safe-area-inset-bottom); }
   nav button { flex: 1; max-width: 240px; border: 0; border-radius: 0; background: none; padding: 12px 0; color: var(--dim); }
@@ -216,9 +220,21 @@
     if (dow === 5) reviewDay(box, i, wk, w); else lessonDay(box, i, wk, dow, w);
   }
   function note(s) { return el("div", "note", s); }
+  function gramCard(g, small) {
+    const c = el("div", "card gram"), hd = el("header"), t = el("div", "t");
+    t.append(el("h2", "", g.point)); if (!small) t.append(el("small", "", "今日语法 · 5 分钟"));
+    hd.append(el("span", "tag", "语法"), t); c.append(hd);
+    c.append(el("div", "pat", g.pattern), el("p", "how", g.explain));
+    (small ? g.examples.slice(0, 1) : g.examples).forEach((e) => c.append(rowOf(e.en, e.zh).node));
+    const fix = el("div", "fix");
+    const a = el("div"), b = el("div");
+    a.append(document.createTextNode("✗ "), el("span", "x", g.wrong)); b.append(document.createTextNode("✓ "), el("span", "v", g.right));
+    fix.append(el("div", "dim", "常见错误"), a, b, el("div", "dim", g.why)); c.append(fix);
+    return c;
+  }
   function lessonDay(box, i, wk, dow, w) {
     const day = wk.days[dow];
-    box.append(el("p", "dim", "今天的话题：" + day.topic + "　·　约 50 分钟，另加 10 分钟单词"));
+    box.append(el("p", "dim", "今天的话题：" + day.topic + "　·　约 55 分钟，另加 10 分钟单词"));
     // 1 盲听
     const c1 = card(i, "listen", 1, "盲听", "5 分钟", "先不看文字，把对话听 2 到 3 遍，试着说出大意。听完再点“显示文字”核对。");
     const list1 = el("div", "hide"), rows1 = day.dialog.map((l) => rowOf(l.en, l.zh, l.who));
@@ -231,6 +247,7 @@
     rows2.forEach((r) => list2.append(r.node));
     const zhb = el("button", "sm", "隐藏中文"); zhb.onclick = () => { const h = list2.classList.toggle("hidezh"); zhb.textContent = h ? "显示中文" : "隐藏中文"; };
     const tl2 = el("div", "tools"); tl2.append(playAllBtn(rows2, "▶ 连续播放"), zhb); c2.append(tl2, list2); box.append(c2);
+    if (day.grammar) box.append(gramCard(day.grammar));
     // 3 句型
     const c3 = card(i, "drill", 3, "句型操练", "15 分钟", "每句先跟读 3 遍，再按下面的提示替换着说，每个句型至少说 5 句，要说出声。");
     day.sentences.forEach((s) => c3.append(rowOf(s.en, s.zh).node));
@@ -246,10 +263,11 @@
     box.append(note("单词：每天 10 个新词继续在听写网页上练，新词当天造一句说出来。"));
   }
   function reviewDay(box, i, wk, w) {
-    box.append(el("p", "dim", "今天只复习，不学新内容　·　约 40 分钟"));
+    box.append(el("p", "dim", "今天只复习，不学新内容　·　约 45 分钟"));
     const c1 = card(i, "quiz", 1, "本周 25 句过一遍", "25 分钟", "看中文说英文，说完点模糊的句子核对；说不出来的点 ▶ 听一遍再跟读 3 遍。");
     wk.days.forEach((d) => { c1.append(el("p", "dim", d.topic)); const q = el("div", "mask"); d.sentences.forEach((s) => { const r = rowOf(s.en, s.zh); r.enNode.onclick = () => r.enNode.classList.toggle("show"); q.append(r.node); }); c1.append(q); });
     box.append(c1);
+    if (wk.days.some((d) => d.grammar)) { box.append(el("p", "dim", "本周 5 个语法点回顾")); wk.days.forEach((d) => { if (d.grammar) box.append(gramCard(d.grammar, true)); }); }
     const c2 = card(i, "mono", 2, "3 分钟独白", "15 分钟", "录音说 3 分钟，听回放，改正后重录一遍。把这段录音留着。");
     c2.append(note(wk.review), timerBox(180)); box.append(c2);
     const m = monthOf(w + 1);
