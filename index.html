@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>英语口语 6 个月计划</title>
+<style>
+  :root { --bg: #f6f7f9; --card: #fff; --ink: #1c2530; --dim: #6b7786; --line: #e2e6ec; --accent: #2f6fed; --ok: #1f9d62; --warn: #c97a12; --soft: #eef3fe; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #10151c; --card: #18202a; --ink: #e8edf3; --dim: #93a0b0; --line: #2a3442; --accent: #6ea0ff; --ok: #4fd18f; --warn: #f0b458; --soft: #1d2a40; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; -webkit-text-size-adjust: 100%; }
+  main { max-width: 720px; margin: 0 auto; padding: 12px 14px calc(80px + env(safe-area-inset-bottom)); }
+  h1 { font-size: 20px; margin: 6px 0 2px; }
+  h2 { font-size: 17px; margin: 0; }
+  .dim { color: var(--dim); font-size: 14px; }
+  .top { display: flex; align-items: center; gap: 8px; }
+  .top .grow { flex: 1; min-width: 0; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 8px 12px; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.sm { padding: 4px 10px; font-size: 14px; border-radius: 8px; }
+  button.ic { width: 40px; height: 40px; padding: 0; border-radius: 50%; flex: none; }
+  button:disabled { opacity: 0.4; cursor: default; }
+  .bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 8px 0 4px; }
+  .bar i { display: block; height: 100%; background: var(--accent); width: 0; transition: width 0.3s; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 10px; }
+  .chip { background: var(--soft); color: var(--accent); border-radius: 999px; padding: 2px 10px; font-size: 13px; }
+  .chip.ok { background: transparent; border: 1px solid var(--ok); color: var(--ok); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin: 12px 0; }
+  .card.done { border-color: var(--ok); }
+  .card > header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .card > header .n { width: 26px; height: 26px; border-radius: 50%; background: var(--soft); color: var(--accent); display: grid; place-items: center; font-weight: 700; font-size: 14px; flex: none; }
+  .card.done > header .n { background: var(--ok); color: #fff; }
+  .card > header .t { flex: 1; }
+  .card > header .t small { display: block; color: var(--dim); font-size: 13px; font-weight: 400; }
+  .check { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--dim); white-space: nowrap; }
+  .check input { width: 20px; height: 20px; accent-color: var(--ok); }
+  .how { color: var(--dim); font-size: 14px; margin: 0 0 8px; }
+  .row { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--line); }
+  .row:first-of-type { border-top: 0; }
+  .row .tx { flex: 1; min-width: 0; }
+  .row .en { font-size: 17px; }
+  .row .zh { color: var(--dim); font-size: 14px; }
+  .row .who { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; flex: none; margin-top: 4px; background: var(--soft); color: var(--accent); }
+  .row .who.B { background: #fdeede; color: var(--warn); }
+  @media (prefers-color-scheme: dark) { .row .who.B { background: #3a2c16; } }
+  .row.playing .en { color: var(--accent); }
+  .hide .en, .hide .zh { filter: blur(7px); user-select: none; }
+  .hidezh .zh { display: none; }
+  .mask .en { filter: blur(7px); cursor: pointer; } .mask .en.show { filter: none; }
+  .tools { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 8px; }
+  .note { background: var(--soft); border-radius: 10px; padding: 10px 12px; margin: 8px 0 0; font-size: 15px; }
+  .timer { font-variant-numeric: tabular-nums; font-size: 28px; font-weight: 700; }
+  nav { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line); display: flex; justify-content: center; padding-bottom: env(safe-area-inset-bottom); }
+  nav button { flex: 1; max-width: 240px; border: 0; border-radius: 0; background: none; padding: 12px 0; color: var(--dim); }
+  nav button.on { color: var(--accent); font-weight: 700; }
+  .wk { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+  .wk:first-child { border-top: 0; } .wk .grow { flex: 1; min-width: 0; }
+  .wk.cur { font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; } td { padding: 8px 6px; border-top: 1px solid var(--line); vertical-align: top; } td:first-child { white-space: nowrap; color: var(--dim); width: 5.5em; }
+  dialog { border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); max-width: 420px; width: calc(100% - 32px); padding: 18px; }
+  dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+  label.f { display: block; margin: 10px 0; } label.f input, label.f select { font: inherit; width: 100%; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); margin-top: 4px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <button class="ic" id="prev" aria-label="前一天">‹</button>
+    <div class="grow">
+      <h1 id="title">英语口语 6 个月计划</h1>
+      <div class="dim" id="sub"></div>
+    </div>
+    <button class="ic" id="next" aria-label="后一天">›</button>
+  </div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="chips" id="chips"></div>
+
+  <section id="vToday"></section>
+  <section id="vPlan" class="hidden"></section>
+  <section id="vBank" class="hidden"></section>
+</main>
+
+<nav>
+  <button data-v="vToday" class="on">今天的练习</button>
+  <button data-v="vPlan">26 周计划</button>
+  <button data-v="vBank">万能句型</button>
+  <button id="openSet">设置</button>
+</nav>
+
+<dialog id="set">
+  <h2>设置</h2>
+  <label class="f">开始日期（第 1 天）<input type="date" id="startIn"></label>
+  <label class="f">朗读语速<select id="rateIn"><option value="0.7">慢</option><option value="0.85">稍慢</option><option value="1">正常</option></select></label>
+  <p class="dim">进度和勾选记录只保存在这台设备的这个浏览器里。</p>
+  <div class="tools"><button class="primary" id="setOk">保存</button><button id="setCancel">取消</button></div>
+</dialog>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const LS = { get: (k, d) => { try { const v = localStorage.getItem("eng-speak." + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem("eng-speak." + k, JSON.stringify(v)); } catch (e) {} } };
+  const DAY = 86400000, TOTAL = 26 * 7;
+  const MONTHS = [
+    { name: "第 1 个月 · 发音和生存句型", from: 1, to: 4, check: "录一段 2 分钟的自我介绍，再让别人或 AI 随机问 10 个本月场景的问题，8 个以上能在 3 秒内开口回答就算过关。" },
+    { name: "第 2 个月 · 日常话题", from: 5, to: 8, check: "四个话题各录 2 分钟独白，再做一次 5 分钟对话。对话里你主动提问不少于 5 次算过关。" },
+    { name: "第 3 个月 · 工作场景", from: 9, to: 13, check: "不看稿，用 1 分钟讲清你手上一个项目的现状、问题和计划；在一次真实会议上至少用英语发言 2 次。" },
+    { name: "第 4 个月 · 讲经历和表达观点", from: 14, to: 17, check: "随机抽一个话题，准备 30 秒，连续说 90 秒不中断，其中用到 5 个以上连接词。" },
+    { name: "第 5 个月 · 听懂正常语速", from: 18, to: 21, check: "找一段没听过的 2 分钟日常对话，只听 2 遍，能复述出七成以上的内容。" },
+    { name: "第 6 个月 · 实战", from: 22, to: 26, check: "和一个母语者或流利使用者聊 15 分钟并录音：全程不用中文或翻译软件；对方重复不超过 3 次；你连续说话超过 1 分钟的片段至少 2 段；你主动提问不少于 8 个。" },
+  ];
+  const BANK = [
+    ["开场", ["How's it going?", "How was your weekend?", "Busy day?"]],
+    ["接话", ["Really?", "That's interesting.", "I see what you mean."]],
+    ["争取时间", ["Let me think.", "That's a good question.", "How should I put it..."]],
+    ["想不起词", ["What's the word...", "It's a kind of...", "It's like... but smaller."]],
+    ["没听清", ["Sorry, could you say that again?", "I didn't catch the last part."]],
+    ["确认理解", ["So you mean..., right?", "Just to make sure, ..."]],
+    ["确认对方懂了", ["Does that make sense?", "Am I being clear?"]],
+    ["礼貌请求", ["Could you...?", "Would you mind...?", "Is it OK if I...?"]],
+    ["委婉拒绝", ["I'd love to, but...", "I'm afraid I can't.", "Maybe next time."]],
+    ["换话题", ["By the way, ...", "Speaking of that, ...", "Anyway, ..."]],
+    ["结束对话", ["It was nice talking to you.", "I have to run. See you later!"]],
+  ];
+  const fmt = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const parse = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const today0 = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+
+  let weeks = [], start = LS.get("start", null), rate = LS.get("rate", 0.85), done = LS.get("done", {}), view = 0;
+  if (!start) { start = fmt(today0()); LS.set("start", start); }
+  const todayIdx = () => Math.round((today0() - parse(start)) / DAY); // 0 = 第 1 天
+  const clampIdx = (i) => Math.max(0, Math.min(TOTAL - 1, i));
+  const monthOf = (w) => MONTHS.find((m) => w >= m.from && w <= m.to);
+  const TASKS = { lesson: ["listen", "shadow", "drill", "speak", "review"], review: ["quiz", "mono"], rest: [] };
+  const kindOf = (i) => (i % 7 < 5 ? "lesson" : i % 7 === 5 ? "review" : "rest");
+  const dayDone = (i) => { const t = TASKS[kindOf(i)], d = done[i] || {}; return t.length > 0 && t.every((k) => d[k]); };
+  function streak() { let i = Math.min(todayIdx(), TOTAL - 1), n = 0; if (i < 0) return 0; if (!dayDone(i) && kindOf(i) !== "rest") i--; for (; i >= 0; i--) { if (kindOf(i) === "rest") continue; if (dayDone(i)) n++; else break; } return n; }
+
+  // ---------- 朗读 ----------
+  const synth = window.speechSynthesis;
+  let voices = [], playTok = 0;
+  function loadVoices() { if (!synth) return; const all = synth.getVoices().filter((v) => /^en[-_]/i.test(v.lang)); const us = all.filter((v) => /en[-_]US/i.test(v.lang)); voices = (us.length ? us : all); }
+  if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; }
+  function say(text, who, onend) {
+    if (!synth) { if (onend) onend(); return; }
+    const u = new SpeechSynthesisUtterance(text.replace(/\.\.\./g, ","));
+    u.lang = "en-US"; u.rate = rate;
+    if (voices.length) u.voice = voices[who === "B" && voices.length > 1 ? 1 : 0];
+    u.pitch = who === "B" ? 0.85 : 1.05;
+    u.onend = u.onerror = () => { if (onend) onend(); };
+    synth.speak(u);
+  }
+  function stop() { playTok++; if (synth) synth.cancel(); document.querySelectorAll(".playing").forEach((n) => n.classList.remove("playing")); }
+  function playRows(rows, btn) {
+    stop(); const tok = playTok; let k = 0;
+    if (btn) btn.textContent = "■ 停止";
+    const step = () => {
+      document.querySelectorAll(".playing").forEach((n) => n.classList.remove("playing"));
+      if (tok !== playTok || k >= rows.length) { if (btn) btn.textContent = btn.dataset.label; return; }
+      const r = rows[k++]; r.node.classList.add("playing");
+      say(r.en, r.who, () => setTimeout(step, 350));
+    };
+    step();
+  }
+  function rowOf(en, zh, who) {
+    const row = el("div", "row"), tx = el("div", "tx"), e = el("div", "en", en), b = el("button", "sm", "▶");
+    if (who) row.append(el("span", "who " + who, who));
+    tx.append(e, el("div", "zh", zh)); row.append(tx, b);
+    b.setAttribute("aria-label", "朗读"); b.onclick = () => { stop(); row.classList.add("playing"); say(en, who, () => row.classList.remove("playing")); };
+    return { node: row, en, who, enNode: e };
+  }
+  function playAllBtn(rows, label) { const b = el("button", "sm primary", label); b.dataset.label = label; b.onclick = () => { if (b.textContent.startsWith("■")) { stop(); b.textContent = label; } else playRows(rows, b); }; return b; }
+  function timerBox(sec) {
+    const box = el("div", "tools"), t = el("span", "timer"), b = el("button", "sm", "开始计时");
+    let left = sec, h = 0; const show = () => { t.textContent = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0"); };
+    show();
+    b.onclick = () => { if (h) { clearInterval(h); h = 0; left = sec; show(); b.textContent = "开始计时"; return; } b.textContent = "重置"; h = setInterval(() => { left--; show(); if (left <= 0) { clearInterval(h); h = 0; b.textContent = "再来一次"; left = sec; t.textContent = "时间到"; } }, 1000); };
+    box.append(t, b); return box;
+  }
+
+  // ---------- 卡片 ----------
+  function card(i, key, n, title, mins, how) {
+    const c = el("div", "card"), hd = el("header"), t = el("div", "t"), lab = el("label", "check"), cb = el("input");
+    t.append(el("h2", "", title), el("small", "", mins));
+    cb.type = "checkbox"; cb.checked = !!(done[i] && done[i][key]);
+    c.classList.toggle("done", cb.checked);
+    cb.onchange = () => { done[i] = done[i] || {}; if (cb.checked) done[i][key] = 1; else delete done[i][key]; LS.set("done", done); c.classList.toggle("done", cb.checked); header(); };
+    lab.append(cb, document.createTextNode("完成")); hd.append(el("span", "n", n), t, lab); c.append(hd);
+    if (how) c.append(el("p", "how", how));
+    return c;
+  }
+  function header() {
+    const i = view, w = Math.floor(i / 7) + 1, m = monthOf(w), wk = weeks[w - 1], t = todayIdx();
+    $("title").textContent = "第 " + (i + 1) + " 天" + (i === clampIdx(t) && t >= 0 && t < TOTAL ? " · 今天" : "");
+    const d = new Date(parse(start).getTime() + i * DAY);
+    $("sub").textContent = (d.getMonth() + 1) + " 月 " + d.getDate() + " 日 · 第 " + w + " 周" + (wk ? " · " + wk.theme : "");
+    const nd = Object.keys(done).filter((k) => dayDone(+k)).length;
+    $("prog").style.width = (100 * nd / (26 * 6)).toFixed(1) + "%";
+    const ch = $("chips"); ch.textContent = "";
+    ch.append(el("span", "chip", m.name), el("span", "chip", "已完成 " + nd + " / 156 天"), el("span", "chip", "连续 " + streak() + " 天"));
+    if (dayDone(i)) ch.append(el("span", "chip ok", "这一天已完成"));
+    if (i !== clampIdx(t)) { const b = el("button", "sm", "回到今天"); b.onclick = () => go(clampIdx(t)); ch.append(b); }
+    $("prev").disabled = i <= 0; $("next").disabled = i >= TOTAL - 1;
+  }
+  function render() {
+    stop(); header();
+    const box = $("vToday"); box.textContent = "";
+    const i = view, w = Math.floor(i / 7), dow = i % 7, wk = weeks[w], t = todayIdx();
+    if (t < 0) box.append(note("计划从 " + start + " 开始，现在可以先预习。"));
+    if (t >= TOTAL && i === TOTAL - 1) box.append(note("26 周已经全部结束。可以用上面的箭头或“26 周计划”回看任何一天。"));
+    if (!wk) { box.append(note("这一周的内容没有加载出来，请刷新页面。")); return; }
+    if (dow === 6) { box.append(restCard(wk, w)); return; }
+    box.append(note("本周重点：" + wk.focus));
+    if (dow === 5) reviewDay(box, i, wk, w); else lessonDay(box, i, wk, dow, w);
+  }
+  function note(s) { return el("div", "note", s); }
+  function lessonDay(box, i, wk, dow, w) {
+    const day = wk.days[dow];
+    box.append(el("p", "dim", "今天的话题：" + day.topic + "　·　约 50 分钟，另加 10 分钟单词"));
+    // 1 盲听
+    const c1 = card(i, "listen", 1, "盲听", "5 分钟", "先不看文字，把对话听 2 到 3 遍，试着说出大意。听完再点“显示文字”核对。");
+    const list1 = el("div", "hide"), rows1 = day.dialog.map((l) => rowOf(l.en, l.zh, l.who));
+    rows1.forEach((r) => list1.append(r.node));
+    const show = el("button", "sm", "显示文字"); show.onclick = () => { const h = list1.classList.toggle("hide"); show.textContent = h ? "显示文字" : "隐藏文字"; };
+    const tl1 = el("div", "tools"); tl1.append(playAllBtn(rows1, "▶ 播放对话"), show); c1.append(tl1, list1); box.append(c1);
+    // 2 跟读
+    const c2 = card(i, "shadow", 2, "跟读", "15 分钟", "一句一停：点一句，听完马上模仿语音语调说出来。整段跟读 5 遍，最后两遍不看中文。");
+    const list2 = el("div"), rows2 = day.dialog.map((l) => rowOf(l.en, l.zh, l.who));
+    rows2.forEach((r) => list2.append(r.node));
+    const zhb = el("button", "sm", "隐藏中文"); zhb.onclick = () => { const h = list2.classList.toggle("hidezh"); zhb.textContent = h ? "显示中文" : "隐藏中文"; };
+    const tl2 = el("div", "tools"); tl2.append(playAllBtn(rows2, "▶ 连续播放"), zhb); c2.append(tl2, list2); box.append(c2);
+    // 3 句型
+    const c3 = card(i, "drill", 3, "句型操练", "15 分钟", "每句先跟读 3 遍，再按下面的提示替换着说，每个句型至少说 5 句，要说出声。");
+    day.sentences.forEach((s) => c3.append(rowOf(s.en, s.zh).node));
+    c3.append(note("替换练习：" + day.drill)); box.append(c3);
+    // 4 自言自语
+    const c4 = card(i, "speak", 4, "录音自言自语", "10 分钟", "用手机录音说 2 分钟，听回放，挑 3 处改正后重录一遍。");
+    c4.append(note(day.speak), timerBox(120)); box.append(c4);
+    // 5 复习
+    const prev = dow > 0 ? wk.days[dow - 1] : (w > 0 && weeks[w - 1] ? weeks[w - 1].days[4] : null);
+    const c5 = card(i, "review", 5, "复习上一次的句型", "5 分钟", prev ? "看中文说英文，说完点模糊的句子核对。" : "今天是第一天，没有要复习的句子，直接勾选完成。");
+    if (prev) { const q = el("div", "mask"); prev.sentences.forEach((s) => { const r = rowOf(s.en, s.zh); r.enNode.onclick = () => r.enNode.classList.toggle("show"); q.append(r.node); }); c5.append(q); }
+    box.append(c5);
+    box.append(note("单词：每天 10 个新词继续在听写网页上练，新词当天造一句说出来。"));
+  }
+  function reviewDay(box, i, wk, w) {
+    box.append(el("p", "dim", "今天只复习，不学新内容　·　约 40 分钟"));
+    const c1 = card(i, "quiz", 1, "本周 25 句过一遍", "25 分钟", "看中文说英文，说完点模糊的句子核对；说不出来的点 ▶ 听一遍再跟读 3 遍。");
+    wk.days.forEach((d) => { c1.append(el("p", "dim", d.topic)); const q = el("div", "mask"); d.sentences.forEach((s) => { const r = rowOf(s.en, s.zh); r.enNode.onclick = () => r.enNode.classList.toggle("show"); q.append(r.node); }); c1.append(q); });
+    box.append(c1);
+    const c2 = card(i, "mono", 2, "3 分钟独白", "15 分钟", "录音说 3 分钟，听回放，改正后重录一遍。把这段录音留着。");
+    c2.append(note(wk.review), timerBox(180)); box.append(c2);
+    const m = monthOf(w + 1);
+    if (m.to === w + 1) box.append(note("本月检验（" + m.name + "）：" + m.check));
+  }
+  function restCard(wk, w) {
+    const c = el("div", "card");
+    c.append(el("h2", "", "今天休息"), el("p", "how", "这一周的 5 天练习和复盘已经排完。想加练的话，看一集带英文字幕的剧，或者去“万能句型”把句子读一遍。"));
+    const next = weeks[w + 1];
+    if (next) c.append(note("下周主题：" + next.theme));
+    return c;
+  }
+  function plan() {
+    const box = $("vPlan"); box.textContent = "";
+    const t = clampIdx(todayIdx());
+    MONTHS.forEach((m) => {
+      const c = el("div", "card"); c.append(el("h2", "", m.name));
+      for (let w = m.from; w <= m.to; w++) {
+        const wk = weeks[w - 1]; if (!wk) continue;
+        const row = el("div", "wk" + (Math.floor(t / 7) + 1 === w ? " cur" : "")), g = el("div", "grow");
+        let n = 0; for (let d = 0; d < 6; d++) if (dayDone((w - 1) * 7 + d)) n++;
+        g.append(el("div", "", "第 " + w + " 周 · " + wk.theme), el("div", "dim", wk.days.map((d) => d.topic).join(" / ")));
+        const b = el("button", "sm", n === 6 ? "已完成" : n + "/6"); b.onclick = () => { go((w - 1) * 7); tab("vToday"); };
+        row.append(g, b); c.append(row);
+      }
+      c.append(note("月底检验：" + m.check)); box.append(c);
+    });
+  }
+  function bank() {
+    const box = $("vBank"); box.textContent = "";
+    const c = el("div", "card"); c.append(el("h2", "", "万能句型"), el("p", "how", "任何对话都用得上，每天读一遍，直到脱口而出。想不起词时不要停下来查手机，用 It's a kind of... 绕着说。"));
+    const tb = el("table");
+    BANK.forEach(([k, list]) => { const tr = el("tr"), td = el("td"); list.forEach((s) => { const r = el("div", "row"), b = el("button", "sm", "▶"); b.onclick = () => { stop(); say(s); }; const tx = el("div", "tx"); tx.append(el("div", "en", s)); r.append(tx, b); td.append(r); }); tr.append(el("td", "", k), td); tb.append(tr); });
+    c.append(tb); box.append(c);
+  }
+  function go(i) { view = clampIdx(i); render(); window.scrollTo(0, 0); }
+  function tab(id) { stop(); for (const v of ["vToday", "vPlan", "vBank"]) $(v).classList.toggle("hidden", v !== id); document.querySelectorAll("nav button[data-v]").forEach((b) => b.classList.toggle("on", b.dataset.v === id)); if (id === "vPlan") plan(); if (id === "vBank") bank(); }
+  document.querySelectorAll("nav button[data-v]").forEach((b) => (b.onclick = () => tab(b.dataset.v)));
+  $("prev").onclick = () => go(view - 1); $("next").onclick = () => go(view + 1);
+  $("openSet").onclick = () => { $("startIn").value = start; $("rateIn").value = String(rate); $("set").showModal(); };
+  $("setCancel").onclick = () => $("set").close();
+  $("setOk").onclick = () => { const s = $("startIn").value; if (/^\d{4}-\d\d-\d\d$/.test(s)) { start = s; LS.set("start", start); } rate = +$("rateIn").value || 0.85; LS.set("rate", rate); $("set").close(); go(clampIdx(todayIdx())); };
+  // 过了零点自动换到新的一天
+  let lastToday = todayIdx();
+  setInterval(() => { const t = todayIdx(); if (t !== lastToday) { const follow = view === clampIdx(lastToday); lastToday = t; if (follow) go(clampIdx(t)); else header(); } }, 30000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { const t = todayIdx(); if (t !== lastToday) { lastToday = t; go(clampIdx(t)); } } });
+
+  fetch("data/weeks.json").then((r) => r.json()).then((d) => { weeks = d; go(clampIdx(todayIdx())); }).catch(() => { $("vToday").append(note("练习内容没有加载出来，请检查网络后刷新。")); });
+  window.__es = { get view() { return view; }, go, tab, todayIdx, dayDone, streak, get weeks() { return weeks; }, setStart: (s) => { start = s; LS.set("start", s); go(clampIdx(todayIdx())); } };
+})();
+</script>
+</body>
+</html>
